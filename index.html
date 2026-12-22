@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shopping Zone – Smart Home Gadgets &amp; Everyday Accessories</title>
-<meta name="description" content="Shopping Zone: smart home gadgets, kitchen and cleaning tools, phone accessories and style accessories at pocket-friendly prices.">
+<title>Shopping Zone – Kitchen, Cleaning, Electronic &amp; Home Decor</title>
+<meta name="description" content="Shopping Zone: kitchen items, cleaning tools, electronic gadgets and home decor at pocket-friendly prices.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -62,21 +62,19 @@
 <section id="home" class="text-white" style="background:linear-gradient(135deg,var(--ink) 0%,#2d2670 100%)">
   <div class="max-w-6xl mx-auto px-4 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
     <div>
-      <p class="inline-block text-sm font-bold px-3 py-1 rounded-full mb-5" style="background:var(--teal)">Cash on delivery available</p>
+      <p class="inline-block text-sm font-bold px-3 py-1 rounded-full mb-5" style="background:var(--teal)">Pay by UPI or cash on delivery</p>
       <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">Smart gadgets and everyday accessories for your home.</h1>
-      <p class="mt-5 text-lg text-indigo-100 max-w-lg">Useful home gadgets, kitchen and cleaning tools, phone accessories and stylish watch and sunglass picks, all under one roof.</p>
+      <p class="mt-5 text-lg text-indigo-100 max-w-lg">Kitchen essentials, cleaning tools, electronic gadgets and home decor, all under one roof.</p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a href="#products" class="btn btn-accent"><i class="fa-solid fa-bag-shopping"></i> Shop now</a>
         <a href="#contact" class="btn btn-ghost">Contact us</a>
       </div>
     </div>
-    <div class="grid grid-cols-3 gap-3" aria-hidden="true">
-      <div class="rounded-2xl p-6 text-center bg-white/10"><i class="fa-solid fa-lightbulb text-3xl text-amber-300"></i><p class="mt-2 text-sm">Lamps</p></div>
-      <div class="rounded-2xl p-6 text-center bg-white/10"><i class="fa-solid fa-plug text-3xl text-teal-300"></i><p class="mt-2 text-sm">Smart plugs</p></div>
-      <div class="rounded-2xl p-6 text-center bg-white/10"><i class="fa-solid fa-broom text-3xl text-amber-300"></i><p class="mt-2 text-sm">Cleaning</p></div>
-      <div class="rounded-2xl p-6 text-center bg-white/10"><i class="fa-solid fa-mobile-screen text-3xl text-teal-300"></i><p class="mt-2 text-sm">Phone stands</p></div>
-      <div class="rounded-2xl p-6 text-center bg-white/10"><i class="fa-solid fa-clock text-3xl text-amber-300"></i><p class="mt-2 text-sm">Watch straps</p></div>
-      <div class="rounded-2xl p-6 text-center bg-white/10"><i class="fa-solid fa-glasses text-3xl text-teal-300"></i><p class="mt-2 text-sm">Sunglasses</p></div>
+    <div class="grid grid-cols-2 gap-3" aria-hidden="true">
+      <div class="rounded-2xl p-6 text-center bg-white/10"><i class="fa-solid fa-utensils text-3xl text-amber-300"></i><p class="mt-2 text-sm">Kitchen</p></div>
+      <div class="rounded-2xl p-6 text-center bg-white/10"><i class="fa-solid fa-broom text-3xl text-teal-300"></i><p class="mt-2 text-sm">Cleaning</p></div>
+      <div class="rounded-2xl p-6 text-center bg-white/10"><i class="fa-solid fa-plug text-3xl text-teal-300"></i><p class="mt-2 text-sm">Electronic</p></div>
+      <div class="rounded-2xl p-6 text-center bg-white/10"><i class="fa-solid fa-couch text-3xl text-amber-300"></i><p class="mt-2 text-sm">Home Decor</p></div>
     </div>
   </div>
 </section>
@@ -145,7 +143,7 @@
 <footer class="text-indigo-100 text-sm" style="background:#13102e">
   <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col md:flex-row justify-between gap-4">
     <p class="brand font-bold text-white text-lg"><i class="fa-solid fa-bag-shopping" style="color:var(--accent)"></i> Shopping Zone</p>
-    <p>Home gadgets · Kitchen &amp; cleaning · Phone accessories · Style accessories</p>
+    <p>Kitchen · Cleaning · Electronic · Home Decor</p>
     <p>&copy; <span id="year"></span> Shopping Zone. All rights reserved.</p>
   </div>
 </footer>
@@ -180,14 +178,12 @@
         <textarea id="co-address" rows="3" required class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2"></textarea></div>
       <fieldset>
         <legend class="text-sm font-bold mb-2">Payment method</legend>
-        <!-- UPI option is switched off for now. To turn it on: remove this comment, remove "checked" from the Cash on Delivery input below, and set UPI_ID in the script.
         <label class="flex items-center gap-3 border rounded-xl p-3 cursor-pointer mb-2">
           <input type="radio" name="payment" value="UPI" checked>
           <i class="fa-solid fa-mobile-screen-button" style="color:var(--teal)"></i><span class="font-medium">Online payment (UPI)</span>
         </label>
-        -->
         <label class="flex items-center gap-3 border rounded-xl p-3 cursor-pointer">
-          <input type="radio" name="payment" value="Cash on Delivery" checked>
+          <input type="radio" name="payment" value="Cash on Delivery">
           <i class="fa-solid fa-money-bill-wave" style="color:var(--teal)"></i><span class="font-medium">Cash on delivery</span>
         </label>
       </fieldset>
@@ -212,26 +208,29 @@
 const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1Dqv6NW7BZvNg8U6eTakuyQDzjTVv27bKWzDjrkDKlBw/gviz/tq?tqx=out:csv&sheet=Sheet1';                     // paste your Google Sheet "Publish to web" CSV link here
 const ORDERS_CSV_URL = 'https://docs.google.com/spreadsheets/d/1Dqv6NW7BZvNg8U6eTakuyQDzjTVv27bKWzDjrkDKlBw/gviz/tq?tqx=out:csv&sheet=Orders'; // the "Orders" tab of your sheet
 const SHOP_EMAIL = 'zone150802@gmail.com';  // shown in the contact section
-const UPI_ID = 'yourname@upi';                // customers pay to this UPI ID
+const UPI_ID = 'a-47384@ptyes';                // customers pay to this UPI ID
 const WEB3FORMS_KEY = 'f99727d0-d697-4687-bf63-9c979aa43230'; // free key from web3forms.com (orders + messages come to your email)
 const CURRENCY = '₹';
 
 /* Backup products: shown if the sheet link is empty or fails to load */
 const fallbackProducts = [
-  {name:'Rechargeable LED Lamp',price:849,category:'Home Gadgets',icon:'fa-lightbulb'},
-  {name:'Wi-Fi Smart Plug',price:699,category:'Home Gadgets',icon:'fa-plug'},
-  {name:'Motion Sensor Night Light',price:399,category:'Home Gadgets',icon:'fa-moon'},
-  {name:'Electric Mini Chopper',price:799,category:'Kitchen & Cleaning',icon:'fa-blender'},
-  {name:'Spin Cleaning Brush',price:999,category:'Kitchen & Cleaning',icon:'fa-broom'},
-  {name:'Vegetable Cutter Set',price:449,category:'Kitchen & Cleaning',icon:'fa-utensils'},
-  {name:'Foldable Phone Stand',price:299,category:'Phone Accessories',icon:'fa-mobile-screen'},
-  {name:'Magnetic Car Phone Holder',price:499,category:'Phone Accessories',icon:'fa-car'},
-  {name:'Cable Organizer Set',price:249,category:'Phone Accessories',icon:'fa-bolt'},
-  {name:'Smartwatch Strap',price:399,category:'Style Accessories',icon:'fa-clock'},
-  {name:'Polarized Sunglasses',price:999,category:'Style Accessories',icon:'fa-glasses'},
-  {name:'Minimal Analog Watch',price:1299,category:'Style Accessories',icon:'fa-stopwatch'}
+  {name:'Electric Mini Chopper',price:799,category:'Kitchen',icon:'fa-blender'},
+  {name:'Vegetable Cutter Set',price:449,category:'Kitchen',icon:'fa-utensils'},
+  {name:'Spin Cleaning Brush',price:999,category:'Cleaning',icon:'fa-broom'},
+  {name:'Wi-Fi Smart Plug',price:699,category:'Electronic',icon:'fa-plug'},
+  {name:'Foldable Phone Stand',price:299,category:'Electronic',icon:'fa-mobile-screen'},
+  {name:'Rechargeable LED Lamp',price:849,category:'Home Decor',icon:'fa-lightbulb'},
+  {name:'Motion Sensor Night Light',price:399,category:'Home Decor',icon:'fa-moon'}
 ];
-const catIcons = {'Home Gadgets':'fa-lightbulb','Kitchen & Cleaning':'fa-broom','Phone Accessories':'fa-mobile-screen','Style Accessories':'fa-clock'};
+/* ===== CATEGORIES: to add or rename one, edit this list. In the sheet, use the same category name. ===== */
+const CATEGORIES = [
+  {name:'Kitchen',    icon:'fa-utensils'},
+  {name:'Cleaning',   icon:'fa-broom'},
+  {name:'Electronic', icon:'fa-plug'},
+  {name:'Home Decor', icon:'fa-couch'}
+];
+const catIcons = Object.fromEntries(CATEGORIES.map(c => [c.name, c.icon]));
+const normCat = c => (CATEGORIES.find(x => x.name.toLowerCase() === String(c).trim().toLowerCase()) || {name:String(c).trim()}).name;
 
 const $ = id => document.getElementById(id);
 const money = n => CURRENCY + Number(n).toLocaleString('en-IN');
@@ -270,7 +269,7 @@ async function loadProducts(){
     const list = rows.map(r => ({
       name: (r[col('name')] || '').trim(),
       price: parseFloat((r[col('price')] || '').replace(/[^0-9.]/g, '')),
-      category: (r[col('category')] || 'Other').trim(),
+      category: normCat(r[col('category')] || 'Other'),
       icon: (r[col('icon')] || '').trim(),
       image: (r[col('image')] || '').trim(),
       description: (r[col('description')] || '').trim()
@@ -280,7 +279,7 @@ async function loadProducts(){
 }
 
 /* ===== Render ===== */
-const cats = () => [...new Set(products.map(p => p.category))];
+const cats = () => [...new Set([...CATEGORIES.map(c => c.name), ...products.map(p => p.category)])];
 function renderCategories(){
   $('category-grid').innerHTML = cats().map(c => `
     <button data-cat="${esc(c)}" class="cat-card text-left bg-white rounded-2xl p-5 shadow-sm hover:shadow-md transition">
