@@ -235,6 +235,13 @@ const normCat = c => (CATEGORIES.find(x => x.name.toLowerCase() === String(c).tr
 const $ = id => document.getElementById(id);
 const money = n => CURRENCY + Number(n).toLocaleString('en-IN');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Google Drive share links are converted to direct image links; other links are used as they are */
+function imgSrc(u){
+  u = String(u || '').trim();
+  const m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=|thumbnail\?id=)([\w-]+)/);
+  if (m) return 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w800';
+  return u;
+}
 let products = fallbackProducts, activeCat = 'All', cart = [];
 try { cart = JSON.parse(localStorage.getItem('sz-cart')) || []; } catch(e){ cart = []; }
 const saveCart = () => { try { localStorage.setItem('sz-cart', JSON.stringify(cart)); } catch(e){} };
@@ -298,7 +305,7 @@ function renderProducts(){
   $('product-grid').innerHTML = list.map(p => `
     <article class="bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col">
       <div class="h-32 md:h-40 grid place-items-center overflow-hidden" style="background:linear-gradient(135deg,#eceaf8,#fdf0d8)">
-        ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" class="w-full h-full object-cover">`
+        ${p.image ? `<img src="${esc(imgSrc(p.image))}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover">`
                   : `<i class="fa-solid ${esc(p.icon || catIcons[p.category] || 'fa-box')} text-5xl" style="color:var(--ink)"></i>`}
       </div>
       <div class="p-4 flex flex-col flex-1">
