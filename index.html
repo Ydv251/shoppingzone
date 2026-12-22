@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopping Zone – Smart Home Gadgets &amp; Everyday Accessories</title>
+<meta name="description" content="Shopping Zone: smart home gadgets, kitchen and cleaning tools, phone accessories and style accessories at pocket-friendly prices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{--ink:#1c1840;--accent:#ff9f1c;--accent-dark:#e08600;--teal:#0e9f9a;--paper:#fbf9f4}
+  html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',sans-serif;background:var(--paper);color:#26233f}
+  h1,h2,h3,.brand{font-family:'Bricolage Grotesque',sans-serif}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;border-radius:.6rem;padding:.8rem 1.5rem;transition:background .2s,transform .1s}
+  .btn:active{transform:scale(.97)}
+  .btn-accent{background:var(--accent);color:var(--ink)}
+  .btn-accent:hover{background:var(--accent-dark)}
+  .btn-ghost{border:2px solid rgba(255,255,255,.4);color:#fff}
+  :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+  #cart-panel{transform:translateX(100%);transition:transform .3s}
+  #cart-panel.open{transform:translateX(0)}
+  #cart-overlay{opacity:0;pointer-events:none;transition:opacity .3s}
+  #cart-overlay.open{opacity:1;pointer-events:auto}
+  #checkout-modal.open{display:flex}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="sticky top-0 z-30 text-white" style="background:var(--ink)">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="#home" class="brand text-2xl font-extrabold flex items-center gap-2"><i class="fa-solid fa-bag-shopping" style="color:var(--accent)"></i> Shopping Zone</a>
+    <nav class="hidden md:flex gap-7 text-sm font-medium">
+      <a href="#home" class="hover:text-amber-300">Home</a>
+      <a href="#about" class="hover:text-amber-300">About</a>
+      <a href="#services" class="hover:text-amber-300">Categories</a>
+      <a href="#products" class="hover:text-amber-300">Products</a>
+      <a href="#track" class="hover:text-amber-300">Track order</a>
+      <a href="#contact" class="hover:text-amber-300">Contact</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <button id="open-cart" class="relative btn btn-accent !py-2 !px-4" aria-label="Open cart">
+        <i class="fa-solid fa-cart-shopping"></i><span class="hidden sm:inline">Cart</span>
+        <span id="cart-count" class="absolute -top-2 -right-2 bg-white text-xs rounded-full w-5 h-5 grid place-items-center font-bold" style="color:var(--ink)">0</span>
+      </button>
+      <button id="menu-btn" class="md:hidden text-xl px-2" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+  <nav id="mobile-menu" class="hidden md:hidden px-4 pb-4 text-sm font-medium">
+    <a href="#about" class="block py-2">About</a>
+    <a href="#services" class="block py-2">Categories</a>
+    <a href="#products" class="block py-2">Products</a>
+    <a href="#track" class="block py-2">Track order</a>
+    <a href="#contact" class="block py-2">Contact</a>
+  </nav>
+</header>
+
+<section id="home" class="text-white" style="background:linear-gradient(135deg,var(--ink) 0%,#2d2670 100%)">
+  <div class="max-w-6xl mx-auto px-4 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+    <div>
+      <p class="inline-block text-sm font-bold px-3 py-1 rounded-full mb-5" style="background:var(--teal)">Cash on delivery available</p>
+      <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">Smart gadgets and everyday accessories for your home.</h1>
+      <p class="mt-5 text-lg text-indigo-100 max-w-lg">Useful home gadgets, kitchen and cleaning tools, phone accessories and stylish watch and sunglass picks, all under one roof.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#products" class="btn btn-accent"><i class="fa-solid fa-bag-shopping"></i> Shop now</a>
+        <a href="#contact" class="btn btn-ghost">Contact us</a>
+      </div>
+    </div>
+    <div class="grid grid-cols-3 gap-3" aria-hidden="true">
+      <div class="rounded-2xl p-6 text-center bg-white/10"><i class="fa-solid fa-lightbulb text-3xl text-amber-300"></i><p class="mt-2 text-sm">Lamps</p></div>
+      <div class="rounded-2xl p-6 text-center bg-white/10"><i class="fa-solid fa-plug text-3xl text-teal-300"></i><p class="mt-2 text-sm">Smart plugs</p></div>
+      <div class="rounded-2xl p-6 text-center bg-white/10"><i class="fa-solid fa-broom text-3xl text-amber-300"></i><p class="mt-2 text-sm">Cleaning</p></div>
+      <div class="rounded-2xl p-6 text-center bg-white/10"><i class="fa-solid fa-mobile-screen text-3xl text-teal-300"></i><p class="mt-2 text-sm">Phone stands</p></div>
+      <div class="rounded-2xl p-6 text-center bg-white/10"><i class="fa-solid fa-clock text-3xl text-amber-300"></i><p class="mt-2 text-sm">Watch straps</p></div>
+      <div class="rounded-2xl p-6 text-center bg-white/10"><i class="fa-solid fa-glasses text-3xl text-teal-300"></i><p class="mt-2 text-sm">Sunglasses</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10 items-center">
+  <div>
+    <h2 class="text-3xl md:text-4xl font-extrabold" style="color:var(--ink)">Small gadgets that make daily life easier</h2>
+    <p class="mt-4 text-slate-600 leading-relaxed max-w-xl">Shopping Zone picks practical, budget-friendly products for everyday use: a lamp for your study table, a stand for your phone, a mini chopper for the kitchen or a new strap for your watch. Add a few items to one cart and order in minutes.</p>
+  </div>
+  <ul class="grid grid-cols-2 gap-4 text-sm">
+    <li class="bg-white rounded-xl p-5 shadow-sm"><i class="fa-solid fa-truck-fast text-2xl" style="color:var(--teal)"></i><p class="mt-2 font-bold">Fast delivery</p><p class="text-slate-500">Quick dispatch on all orders</p></li>
+    <li class="bg-white rounded-xl p-5 shadow-sm"><i class="fa-solid fa-rotate-left text-2xl" style="color:var(--teal)"></i><p class="mt-2 font-bold">Easy returns</p><p class="text-slate-500">Simple return process</p></li>
+    <li class="bg-white rounded-xl p-5 shadow-sm"><i class="fa-solid fa-shield-halved text-2xl" style="color:var(--teal)"></i><p class="mt-2 font-bold">Secure checkout</p><p class="text-slate-500">Your details stay private</p></li>
+    <li class="bg-white rounded-xl p-5 shadow-sm"><i class="fa-solid fa-headset text-2xl" style="color:var(--teal)"></i><p class="mt-2 font-bold">Friendly support</p><p class="text-slate-500">Message us anytime</p></li>
+  </ul>
+</section>
+
+<section id="services" class="py-16" style="background:#f1ede2">
+  <div class="max-w-6xl mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-extrabold" style="color:var(--ink)">What we offer</h2>
+    <p class="mt-2 text-slate-600">Pick a category to see its products.</p>
+    <div id="category-grid" class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+  </div>
+</section>
+
+<section id="products" class="max-w-6xl mx-auto px-4 py-16">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <h2 class="text-3xl md:text-4xl font-extrabold" style="color:var(--ink)">Shop products</h2>
+    <div id="filters" class="flex flex-wrap gap-2 text-sm"></div>
+  </div>
+  <div id="product-grid" class="mt-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6"></div>
+</section>
+
+<section id="track" class="py-16" style="background:#f1ede2">
+  <div class="max-w-xl mx-auto px-4 text-center">
+    <h2 class="text-3xl md:text-4xl font-extrabold" style="color:var(--ink)">Track your order</h2>
+    <p class="mt-2 text-slate-600">Enter the Order ID you got after placing your order.</p>
+    <form id="track-form" class="mt-6 flex gap-2">
+      <input id="track-id" required placeholder="e.g. SZ1A2B3C" class="flex-1 min-w-0 border border-slate-300 rounded-lg px-3 py-3 uppercase" aria-label="Order ID">
+      <button type="submit" class="btn btn-accent"><i class="fa-solid fa-magnifying-glass"></i> Track</button>
+    </form>
+    <div id="track-result" class="mt-6 text-left" role="status"></div>
+  </div>
+</section>
+
+<section id="contact" class="py-16 text-white" style="background:var(--ink)">
+  <div class="max-w-5xl mx-auto px-4 grid md:grid-cols-2 gap-10">
+    <div>
+      <h2 class="text-3xl md:text-4xl font-extrabold">Send us a message</h2>
+      <p class="mt-3 text-indigo-100">Questions about an order or a product? Write to us and we will reply by email.</p>
+      <p class="mt-6 flex items-center gap-3"><i class="fa-solid fa-envelope" style="color:var(--accent)"></i> <span id="shop-email"></span></p>
+    </div>
+    <form id="contact-form" class="bg-white text-slate-800 rounded-2xl p-6 space-y-4">
+      <div><label for="name" class="text-sm font-bold">Name</label>
+        <input id="name" name="name" required class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2"></div>
+      <div><label for="email" class="text-sm font-bold">Email</label>
+        <input id="email" name="email" type="email" required class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2"></div>
+      <div><label for="message" class="text-sm font-bold">Message</label>
+        <textarea id="message" name="message" rows="4" required class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2"></textarea></div>
+      <button type="submit" id="send-btn" class="btn btn-accent w-full justify-center"><i class="fa-solid fa-paper-plane"></i> Send message</button>
+      <p id="form-status" class="text-sm font-medium" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="text-indigo-100 text-sm" style="background:#13102e">
+  <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col md:flex-row justify-between gap-4">
+    <p class="brand font-bold text-white text-lg"><i class="fa-solid fa-bag-shopping" style="color:var(--accent)"></i> Shopping Zone</p>
+    <p>Home gadgets · Kitchen &amp; cleaning · Phone accessories · Style accessories</p>
+    <p>&copy; <span id="year"></span> Shopping Zone. All rights reserved.</p>
+  </div>
+</footer>
+
+<div id="cart-overlay" class="fixed inset-0 bg-black/50 z-40"></div>
+<aside id="cart-panel" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 flex flex-col shadow-2xl" aria-label="Shopping cart">
+  <div class="flex items-center justify-between p-4 border-b">
+    <h2 class="text-xl font-extrabold" style="color:var(--ink)">Your cart</h2>
+    <button id="close-cart" class="text-xl px-2" aria-label="Close cart"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+  <div class="p-4 border-t">
+    <div class="flex justify-between font-bold text-lg"><span>Total</span><span id="cart-total">₹0</span></div>
+    <button id="checkout-btn" class="btn btn-accent w-full justify-center mt-3">Checkout</button>
+    <button id="clear-cart" class="w-full text-sm text-slate-500 mt-2 underline">Clear cart</button>
+  </div>
+</aside>
+
+<div id="checkout-modal" class="hidden fixed inset-0 z-[60] bg-black/60 items-center justify-center p-3">
+  <div class="bg-white rounded-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto">
+    <div class="flex items-center justify-between p-4 border-b sticky top-0 bg-white">
+      <h2 class="text-xl font-extrabold" style="color:var(--ink)">Checkout</h2>
+      <button id="co-close" class="text-xl px-2" aria-label="Close checkout"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="co-form" class="p-4 space-y-4">
+      <div id="co-summary" class="bg-slate-50 rounded-xl p-3 text-sm space-y-1"></div>
+      <div><label for="co-name" class="text-sm font-bold">Full name</label>
+        <input id="co-name" required class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2"></div>
+      <div><label for="co-phone" class="text-sm font-bold">Phone number</label>
+        <input id="co-phone" type="tel" pattern="[0-9+ ]{10,14}" required class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2"></div>
+      <div><label for="co-address" class="text-sm font-bold">Delivery address</label>
+        <textarea id="co-address" rows="3" required class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2"></textarea></div>
+      <fieldset>
+        <legend class="text-sm font-bold mb-2">Payment method</legend>
+        <!-- UPI option is switched off for now. To turn it on: remove this comment, remove "checked" from the Cash on Delivery input below, and set UPI_ID in the script.
+        <label class="flex items-center gap-3 border rounded-xl p-3 cursor-pointer mb-2">
+          <input type="radio" name="payment" value="UPI" checked>
+          <i class="fa-solid fa-mobile-screen-button" style="color:var(--teal)"></i><span class="font-medium">Online payment (UPI)</span>
+        </label>
+        -->
+        <label class="flex items-center gap-3 border rounded-xl p-3 cursor-pointer">
+          <input type="radio" name="payment" value="Cash on Delivery" checked>
+          <i class="fa-solid fa-money-bill-wave" style="color:var(--teal)"></i><span class="font-medium">Cash on delivery</span>
+        </label>
+      </fieldset>
+      <div id="upi-box" class="rounded-xl p-4 text-sm space-y-3" style="background:#fff6e5">
+        <p>Pay <b id="upi-amount"></b> to UPI ID: <b id="upi-id-text"></b>
+          <button type="button" id="copy-upi" class="ml-1 underline text-xs">Copy</button></p>
+        <a id="co-upi-link" href="#" class="btn btn-accent !py-2 text-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Pay with UPI app</a>
+        <p class="text-xs text-slate-600">On mobile this opens GPay, PhonePe, Paytm or any UPI app.</p>
+        <div><label for="co-txn" class="font-bold">UPI transaction ID (after paying)</label>
+          <input id="co-txn" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2 bg-white"></div>
+      </div>
+      <button type="submit" id="co-submit" class="btn btn-accent w-full justify-center"></button>
+      <p id="co-status" class="text-sm font-medium" role="status"></p>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] px-5 py-3 rounded-lg text-white text-sm font-medium hidden" style="background:var(--ink)"></div>
+
+<script>
+/* ================= SETTINGS: change these 4 lines ================= */
+const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1Dqv6NW7BZvNg8U6eTakuyQDzjTVv27bKWzDjrkDKlBw/gviz/tq?tqx=out:csv&sheet=Sheet1';                     // paste your Google Sheet "Publish to web" CSV link here
+const ORDERS_CSV_URL = 'https://docs.google.com/spreadsheets/d/1Dqv6NW7BZvNg8U6eTakuyQDzjTVv27bKWzDjrkDKlBw/gviz/tq?tqx=out:csv&sheet=Orders'; // the "Orders" tab of your sheet
+const SHOP_EMAIL = 'zone150802@gmail.com';  // shown in the contact section
+const UPI_ID = 'yourname@upi';                // customers pay to this UPI ID
+const WEB3FORMS_KEY = 'f99727d0-d697-4687-bf63-9c979aa43230'; // free key from web3forms.com (orders + messages come to your email)
+const CURRENCY = '₹';
+
+/* Backup products: shown if the sheet link is empty or fails to load */
+const fallbackProducts = [
+  {name:'Rechargeable LED Lamp',price:849,category:'Home Gadgets',icon:'fa-lightbulb'},
+  {name:'Wi-Fi Smart Plug',price:699,category:'Home Gadgets',icon:'fa-plug'},
+  {name:'Motion Sensor Night Light',price:399,category:'Home Gadgets',icon:'fa-moon'},
+  {name:'Electric Mini Chopper',price:799,category:'Kitchen & Cleaning',icon:'fa-blender'},
+  {name:'Spin Cleaning Brush',price:999,category:'Kitchen & Cleaning',icon:'fa-broom'},
+  {name:'Vegetable Cutter Set',price:449,category:'Kitchen & Cleaning',icon:'fa-utensils'},
+  {name:'Foldable Phone Stand',price:299,category:'Phone Accessories',icon:'fa-mobile-screen'},
+  {name:'Magnetic Car Phone Holder',price:499,category:'Phone Accessories',icon:'fa-car'},
+  {name:'Cable Organizer Set',price:249,category:'Phone Accessories',icon:'fa-bolt'},
+  {name:'Smartwatch Strap',price:399,category:'Style Accessories',icon:'fa-clock'},
+  {name:'Polarized Sunglasses',price:999,category:'Style Accessories',icon:'fa-glasses'},
+  {name:'Minimal Analog Watch',price:1299,category:'Style Accessories',icon:'fa-stopwatch'}
+];
+const catIcons = {'Home Gadgets':'fa-lightbulb','Kitchen & Cleaning':'fa-broom','Phone Accessories':'fa-mobile-screen','Style Accessories':'fa-clock'};
+
+const $ = id => document.getElementById(id);
+const money = n => CURRENCY + Number(n).toLocaleString('en-IN');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let products = fallbackProducts, activeCat = 'All', cart = [];
+try { cart = JSON.parse(localStorage.getItem('sz-cart')) || []; } catch(e){ cart = []; }
+const saveCart = () => { try { localStorage.setItem('sz-cart', JSON.stringify(cart)); } catch(e){} };
+
+function toast(msg){
+  const t = $('toast'); t.textContent = msg; t.classList.remove('hidden');
+  clearTimeout(toast.t); toast.t = setTimeout(()=>t.classList.add('hidden'), 2200);
+}
+
+/* ===== Load products from the Google Sheet (CSV) ===== */
+function parseCSV(text){
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++){
+    const c = text[i];
+    if (q){ if (c === '"'){ if (text[i+1] === '"'){ cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true;
+    else if (c === ','){ row.push(cur); cur = ''; }
+    else if (c === '\n'){ row.push(cur); rows.push(row); row = []; cur = ''; }
+    else if (c !== '\r') cur += c;
+  }
+  if (cur || row.length){ row.push(cur); rows.push(row); }
+  return rows;
+}
+async function loadProducts(){
+  if (!SHEET_CSV_URL) return;
+  try {
+    const res = await fetch(SHEET_CSV_URL);
+    if (!res.ok) throw new Error('bad response');
+    const rows = parseCSV(await res.text());
+    const head = rows.shift().map(h => h.trim().toLowerCase());
+    const col = n => head.indexOf(n);
+    const list = rows.map(r => ({
+      name: (r[col('name')] || '').trim(),
+      price: parseFloat((r[col('price')] || '').replace(/[^0-9.]/g, '')),
+      category: (r[col('category')] || 'Other').trim(),
+      icon: (r[col('icon')] || '').trim(),
+      image: (r[col('image')] || '').trim(),
+      description: (r[col('description')] || '').trim()
+    })).filter(p => p.name && !isNaN(p.price));
+    if (list.length) products = list;
+  } catch(e){ toast('Could not load the latest items. Showing saved items.'); }
+}
+
+/* ===== Render ===== */
+const cats = () => [...new Set(products.map(p => p.category))];
+function renderCategories(){
+  $('category-grid').innerHTML = cats().map(c => `
+    <button data-cat="${esc(c)}" class="cat-card text-left bg-white rounded-2xl p-5 shadow-sm hover:shadow-md transition">
+      <i class="fa-solid ${catIcons[c] || 'fa-tag'} text-2xl" style="color:var(--teal)"></i>
+      <p class="mt-3 font-bold" style="color:var(--ink)">${esc(c)}</p>
+      <p class="text-xs text-slate-500">${products.filter(p=>p.category===c).length} items</p>
+    </button>`).join('');
+}
+function renderFilters(){
+  $('filters').innerHTML = ['All', ...cats()].map(n => `
+    <button data-filter="${esc(n)}" class="px-3 py-1.5 rounded-full border font-medium ${n===activeCat ? 'text-white border-transparent' : 'bg-white border-slate-300'}"
+      style="${n===activeCat ? 'background:var(--ink)' : ''}">${esc(n)}</button>`).join('');
+}
+function renderProducts(){
+  const list = activeCat==='All' ? products : products.filter(p => p.category===activeCat);
+  $('product-grid').innerHTML = list.map(p => `
+    <article class="bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col">
+      <div class="h-32 md:h-40 grid place-items-center overflow-hidden" style="background:linear-gradient(135deg,#eceaf8,#fdf0d8)">
+        ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" class="w-full h-full object-cover">`
+                  : `<i class="fa-solid ${esc(p.icon || catIcons[p.category] || 'fa-box')} text-5xl" style="color:var(--ink)"></i>`}
+      </div>
+      <div class="p-4 flex flex-col flex-1">
+        <p class="text-xs text-slate-500">${esc(p.category)}</p>
+        <h3 class="font-bold leading-snug mt-1">${esc(p.name)}</h3>
+        ${p.description ? `<p class="text-sm text-slate-500 mt-1 line-clamp-3">${esc(p.description)}</p>` : ''}
+        <p class="mt-2 text-lg font-extrabold" style="color:var(--teal)">${money(p.price)}</p>
+        <button data-add="${esc(p.name)}" class="btn btn-accent mt-auto justify-center !py-2 text-sm"><i class="fa-solid fa-cart-plus"></i> Add to cart</button>
+      </div>
+    </article>`).join('') || '<p class="col-span-full text-slate-500">No items in this category yet.</p>';
+}
+
+/* ===== Cart ===== */
+const total = () => cart.reduce((s,i) => s + i.price * i.qty, 0);
+function renderCart(){
+  $('cart-count').textContent = cart.reduce((s,i) => s + i.qty, 0);
+  $('cart-total').textContent = money(total());
+  $('cart-items').innerHTML = cart.length ? cart.map((i,idx) => `
+    <div class="flex items-center justify-between gap-3 border rounded-xl p-3">
+      <div class="min-w-0"><p class="font-bold truncate">${esc(i.name)}</p><p class="text-sm text-slate-500">${money(i.price)}</p></div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button data-dec="${idx}" class="w-8 h-8 rounded-full border" aria-label="Decrease">−</button>
+        <span class="w-5 text-center font-bold">${i.qty}</span>
+        <button data-inc="${idx}" class="w-8 h-8 rounded-full border" aria-label="Increase">+</button>
+      </div>
+    </div>`).join('') : '<p class="text-slate-500">Your cart is empty. Add an item from the products section.</p>';
+  saveCart();
+}
+function addToCart(name){
+  const p = products.find(x => x.name === name); if (!p) return;
+  const found = cart.find(i => i.name === name);
+  if (found) found.qty++; else cart.push({name:p.name, price:p.price, qty:1});
+  renderCart(); toast('Added to cart');
+}
+const openCart = () => { $('cart-panel').classList.add('open'); $('cart-overlay').classList.add('open'); };
+const closeCart = () => { $('cart-panel').classList.remove('open'); $('cart-overlay').classList.remove('open'); };
+
+/* ===== Checkout ===== */
+function payMethod(){ return document.querySelector('input[name=payment]:checked').value; }
+function updatePayUI(){
+  const upi = payMethod() === 'UPI';
+  $('upi-box').classList.toggle('hidden', !upi);
+  $('co-submit').textContent = upi ? 'Place order (I have paid)' : 'Place order (pay on delivery)';
+}
+function openCheckout(){
+  if (!cart.length){ toast('Your cart is empty'); return; }
+  closeCart();
+  $('co-submit').disabled = false; $('co-status').textContent = '';
+  $('co-summary').innerHTML = cart.map(i => `<div class="flex justify-between"><span>${esc(i.name)} × ${i.qty}</span><span>${money(i.price*i.qty)}</span></div>`).join('')
+    + `<div class="flex justify-between font-bold border-t pt-2 mt-2"><span>Total</span><span>${money(total())}</span></div>`;
+  $('upi-amount').textContent = money(total());
+  $('upi-id-text').textContent = UPI_ID;
+  $('co-upi-link').href = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent('Shopping Zone')}&am=${total()}&cu=INR`;
+  updatePayUI();
+  $('checkout-modal').classList.remove('hidden'); $('checkout-modal').classList.add('open');
+}
+const closeCheckout = () => { $('checkout-modal').classList.add('hidden'); $('checkout-modal').classList.remove('open'); };
+
+async function sendToEmail(payload){
+  const res = await fetch('https://api.web3forms.com/submit', {
+    method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'},
+    body: JSON.stringify({access_key: WEB3FORMS_KEY, ...payload})
+  });
+  const data = await res.json();
+  if (!data.success) throw new Error(data.message || 'failed');
+}
+
+/* ===== Events ===== */
+$('shop-email').textContent = SHOP_EMAIL;
+$('year').textContent = new Date().getFullYear();
+$('menu-btn').onclick = () => $('mobile-menu').classList.toggle('hidden');
+$('mobile-menu').onclick = e => { if (e.target.tagName === 'A') $('mobile-menu').classList.add('hidden'); };
+$('open-cart').onclick = openCart; $('close-cart').onclick = closeCart; $('cart-overlay').onclick = closeCart;
+$('clear-cart').onclick = () => { cart = []; renderCart(); };
+$('checkout-btn').onclick = openCheckout; $('co-close').onclick = closeCheckout;
+document.querySelectorAll('input[name=payment]').forEach(r => r.onchange = updatePayUI);
+$('copy-upi').onclick = () => { navigator.clipboard?.writeText(UPI_ID).then(() => toast('UPI ID copied')).catch(()=>toast(UPI_ID)); };
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.add) addToCart(b.dataset.add);
+  if (b.dataset.inc){ cart[b.dataset.inc].qty++; renderCart(); }
+  if (b.dataset.dec){ const i = cart[b.dataset.dec]; i.qty--; if (i.qty <= 0) cart.splice(b.dataset.dec, 1); renderCart(); }
+  if (b.dataset.filter){ activeCat = b.dataset.filter; renderFilters(); renderProducts(); }
+  if (b.classList.contains('cat-card')){ activeCat = b.dataset.cat; renderFilters(); renderProducts(); $('products').scrollIntoView(); }
+});
+
+$('co-form').onsubmit = async e => {
+  e.preventDefault();
+  const btn = $('co-submit'), st = $('co-status'), upi = payMethod() === 'UPI';
+  if (upi && !$('co-txn').value.trim()){ st.textContent = 'Please pay first, then enter the UPI transaction ID.'; return; }
+  btn.disabled = true; st.textContent = 'Sending your order...';
+  const orderId = 'SZ' + Date.now().toString(36).toUpperCase().slice(-6);
+  const items = cart.map(i => `${i.name} × ${i.qty} = ${money(i.price*i.qty)}`).join('\n');
+  try {
+    await sendToEmail({
+      subject: 'New order ' + orderId + ' – Shopping Zone', order_id: orderId, from_name: $('co-name').value,
+      customer_name: $('co-name').value, phone: $('co-phone').value, address: $('co-address').value,
+      payment: payMethod(), upi_transaction_id: upi ? $('co-txn').value : 'N/A',
+      items, total: money(total())
+    });
+    cart = []; renderCart(); $('co-form').reset();
+    st.textContent = `Order placed! Your Order ID is ${orderId}. Please save it to track your order.`;
+    return;
+  } catch(err){ st.textContent = 'Could not send the order. Check your internet and try again.'; btn.disabled = false; }
+};
+
+$('contact-form').onsubmit = async e => {
+  e.preventDefault();
+  const btn = $('send-btn'), st = $('form-status'); btn.disabled = true; st.textContent = 'Sending...';
+  try {
+    await sendToEmail({subject:'New message from Shopping Zone website', name:$('name').value, email:$('email').value, message:$('message').value});
+    st.textContent = 'Message sent. We will reply by email.'; $('contact-form').reset();
+  } catch(err){ st.textContent = 'Could not send the message. Please try again.'; }
+  btn.disabled = false;
+};
+
+/* ===== Order tracking (reads the "Orders" tab: orderid, status, note, tracking_link) ===== */
+const STEPS = ['Order received','Confirmed','Shipped','Out for delivery','Delivered'];
+$('track-form').onsubmit = async e => {
+  e.preventDefault();
+  const out = $('track-result'), id = $('track-id').value.trim().toLowerCase();
+  out.innerHTML = '<p class="text-slate-500">Checking...</p>';
+  try {
+    const res = await fetch(ORDERS_CSV_URL);
+    if (!res.ok) throw new Error('bad');
+    const rows = parseCSV(await res.text());
+    const head = rows.shift().map(h => h.trim().toLowerCase());
+    const col = n => head.indexOf(n);
+    const r = rows.find(x => (x[col('orderid')] || '').trim().toLowerCase() === id);
+    if (!r){ out.innerHTML = '<p class="bg-white rounded-xl p-4 text-slate-600">Order not found yet. Please check the ID, or try again after some time (we update statuses once a day).</p>'; return; }
+    const status = (r[col('status')] || '').trim(), note = (r[col('note')] || '').trim(), link = (r[col('tracking_link')] || '').trim();
+    const idx = STEPS.findIndex(s => s.toLowerCase() === status.toLowerCase());
+    out.innerHTML = `<div class="bg-white rounded-2xl p-5 shadow-sm">
+      <p class="text-sm text-slate-500">Order ${esc(id.toUpperCase())}</p>
+      <p class="text-xl font-extrabold mt-1" style="color:var(--teal)">${esc(status || 'Processing')}</p>
+      ${idx >= 0 ? `<div class="flex gap-1 mt-4">${STEPS.map((s,i) => `<div class="flex-1"><div class="h-2 rounded-full" style="background:${i<=idx ? 'var(--teal)' : '#e2e8f0'}"></div><p class="text-[10px] mt-1 text-slate-500 leading-tight">${s}</p></div>`).join('')}</div>` : ''}
+      ${note ? `<p class="mt-4 text-sm text-slate-600">${esc(note)}</p>` : ''}
+      ${/^https?:\/\//i.test(link) ? `<a href="${esc(link)}" target="_blank" rel="noopener" class="btn btn-accent mt-4 !py-2 text-sm"><i class="fa-solid fa-truck-fast"></i> Track on courier site</a>` : ''}
+    </div>`;
+  } catch(err){ out.innerHTML = '<p class="bg-white rounded-xl p-4 text-slate-600">Could not check right now. Please try again later.</p>'; }
+};
+
+/* ===== Start ===== */
+renderCart(); renderCategories(); renderFilters(); renderProducts(); updatePayUI();
+loadProducts().then(() => { renderCategories(); renderFilters(); renderProducts(); });
+</script>
+</body>
+</html>
