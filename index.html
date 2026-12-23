@@ -25,7 +25,7 @@
   #cart-panel.open{transform:translateX(0)}
   #cart-overlay{opacity:0;pointer-events:none;transition:opacity .3s}
   #cart-overlay.open{opacity:1;pointer-events:auto}
-  #checkout-modal.open{display:flex}
+  #checkout-modal.open,#product-modal.open{display:flex}
   .gallery{scrollbar-width:none}
   .gallery::-webkit-scrollbar{display:none}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -205,6 +205,16 @@
   </div>
 </div>
 
+<div id="product-modal" class="hidden fixed inset-0 z-[55] bg-black/60 items-center justify-center p-3">
+  <div class="bg-white rounded-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto">
+    <div class="flex items-center justify-between p-4 border-b sticky top-0 bg-white z-10">
+      <h2 class="text-lg font-extrabold" style="color:var(--ink)">Product details</h2>
+      <button id="pm-close" class="text-xl px-2" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="pm-body" class="p-4"></div>
+  </div>
+</div>
+
 <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] px-5 py-3 rounded-lg text-white text-sm font-medium hidden" style="background:var(--ink)"></div>
 
 <script>
@@ -310,28 +320,53 @@ function renderFilters(){
     <button data-filter="${esc(n)}" class="px-3 py-1.5 rounded-full border font-medium ${n===activeCat ? 'text-white border-transparent' : 'bg-white border-slate-300'}"
       style="${n===activeCat ? 'background:var(--ink)' : ''}">${esc(n)}</button>`).join('');
 }
+function mediaHTML(p, h, fit){
+  const im = imageList(p.image);
+  let inner;
+  if (!im.length) inner = `<i class="fa-solid ${esc(p.icon || catIcons[p.category] || 'fa-box')} text-5xl" style="color:var(--ink)"></i>`;
+  else {
+    const tag = u => `<img src="${esc(u)}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full ${fit}" style="flex:0 0 100%;scroll-snap-align:center">`;
+    if (im.length === 1) inner = tag(im[0]);
+    else inner = `<div class="gallery flex w-full h-full overflow-x-auto" style="scroll-snap-type:x mandatory">${im.map(tag).join('')}</div>
+      <button data-gal="-1" class="absolute left-1 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/80 text-slate-700 text-xs" aria-label="Previous photo"><i class="fa-solid fa-chevron-left"></i></button>
+      <button data-gal="1" class="absolute right-1 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/80 text-slate-700 text-xs" aria-label="Next photo"><i class="fa-solid fa-chevron-right"></i></button>
+      <span class="g-count absolute bottom-1 right-2 text-[10px] font-bold px-2 py-0.5 rounded-full bg-black/60 text-white">1/${im.length}</span>`;
+  }
+  return `<div class="relative ${h} grid place-items-center overflow-hidden" style="background:linear-gradient(135deg,#eceaf8,#fdf0d8)">${inner}</div>`;
+}
+const priceHTML = (p, big) => `<div class="flex items-baseline flex-wrap gap-x-2 gap-y-1">
+  <span class="${big ? 'text-2xl' : 'text-lg'} font-extrabold" style="color:var(--teal)">${money(finalPrice(p))}</span>
+  ${discPct(p) ? `<span class="text-sm text-slate-400 line-through">${money(p.price)}</span><span class="text-xs font-bold px-2 py-0.5 rounded-full" style="background:#fff0d6;color:#b45f00">${discPct(p)}% OFF</span>` : ''}
+</div>`;
+
+/* ===== Product detail window ===== */
+function openProduct(name){
+  const p = products.find(x => x.name === name); if (!p) return;
+  $('pm-body').innerHTML = mediaHTML(p, 'h-64 md:h-72', 'object-contain')
+    + `<p class="text-xs text-slate-500 mt-4">${esc(p.category)}</p>
+       <h3 class="text-xl font-extrabold mt-1" style="color:var(--ink)">${esc(p.name)}</h3>
+       <div class="mt-2">${priceHTML(p, true)}</div>
+       ${UPI_DISCOUNT > 0 ? `<p class="text-xs font-medium mt-1" style="color:var(--teal)">Extra ${UPI_DISCOUNT}% off when you pay by UPI</p>` : ''}
+       ${p.description ? `<h4 class="font-bold mt-5">Description</h4><p class="mt-1 text-slate-600 whitespace-pre-line">${esc(p.description)}</p>` : ''}
+       <div class="mt-6 grid grid-cols-2 gap-2">
+         <button data-add="${esc(p.name)}" class="btn justify-center !py-3 text-sm border-2" style="border-color:var(--ink);color:var(--ink)"><i class="fa-solid fa-cart-plus"></i> Add to cart</button>
+         <button data-buy="${esc(p.name)}" class="btn btn-accent justify-center !py-3 text-sm"><i class="fa-solid fa-bolt"></i> Buy now</button>
+       </div>`;
+  $('product-modal').classList.remove('hidden'); $('product-modal').classList.add('open');
+  $('product-modal').scrollTop = 0; $('pm-body').parentElement.scrollTop = 0;
+}
+const closeProduct = () => { $('product-modal').classList.add('hidden'); $('product-modal').classList.remove('open'); };
+
 function renderProducts(){
   const list = activeCat==='All' ? products : products.filter(p => p.category===activeCat);
   $('product-grid').innerHTML = list.map(p => `
-    <article class="bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col">
-      <div class="relative h-32 md:h-40 grid place-items-center overflow-hidden" style="background:linear-gradient(135deg,#eceaf8,#fdf0d8)">
-        ${(() => { const im = imageList(p.image);
-          if (!im.length) return `<i class="fa-solid ${esc(p.icon || catIcons[p.category] || 'fa-box')} text-5xl" style="color:var(--ink)"></i>`;
-          const tag = u => `<img src="${esc(u)}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover" style="flex:0 0 100%;scroll-snap-align:center">`;
-          if (im.length === 1) return tag(im[0]);
-          return `<div class="gallery flex w-full h-full overflow-x-auto" style="scroll-snap-type:x mandatory">${im.map(tag).join('')}</div>
-            <button data-gal="-1" class="absolute left-1 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/80 text-slate-700 text-xs" aria-label="Previous photo"><i class="fa-solid fa-chevron-left"></i></button>
-            <button data-gal="1" class="absolute right-1 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/80 text-slate-700 text-xs" aria-label="Next photo"><i class="fa-solid fa-chevron-right"></i></button>
-            <span class="g-count absolute bottom-1 right-2 text-[10px] font-bold px-2 py-0.5 rounded-full bg-black/60 text-white">1/${im.length}</span>`; })()}
-      </div>
+    <article data-open="${esc(p.name)}" class="bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col cursor-pointer">
+      ${mediaHTML(p, 'h-32 md:h-40', 'object-cover')}
       <div class="p-4 flex flex-col flex-1">
         <p class="text-xs text-slate-500">${esc(p.category)}</p>
         <h3 class="font-bold leading-snug mt-1">${esc(p.name)}</h3>
         ${p.description ? `<p class="text-sm text-slate-500 mt-1 line-clamp-3">${esc(p.description)}</p>` : ''}
-        <div class="mt-2 flex items-baseline flex-wrap gap-x-2 gap-y-1">
-          <span class="text-lg font-extrabold" style="color:var(--teal)">${money(finalPrice(p))}</span>
-          ${discPct(p) ? `<span class="text-sm text-slate-400 line-through">${money(p.price)}</span><span class="text-xs font-bold px-2 py-0.5 rounded-full" style="background:#fff0d6;color:#b45f00">${discPct(p)}% OFF</span>` : ''}
-        </div>
+        <div class="mt-2">${priceHTML(p, false)}</div>
         <div class="mt-auto pt-3 grid gap-2">
           <button data-add="${esc(p.name)}" class="btn justify-center !py-2 text-sm border-2" style="border-color:var(--ink);color:var(--ink)"><i class="fa-solid fa-cart-plus"></i> Add to cart</button>
           <button data-buy="${esc(p.name)}" class="btn btn-accent justify-center !py-2 text-sm"><i class="fa-solid fa-bolt"></i> Buy now</button>
@@ -361,6 +396,7 @@ function renderCart(){
 }
 function buyNow(name){
   const p = products.find(x => x.name === name); if (!p) return;
+  closeProduct();
   openCheckout([{name:p.name, price:finalPrice(p), qty:1}]);
 }
 function addToCart(name){
@@ -440,8 +476,12 @@ $('checkout-btn').onclick = () => openCheckout(); $('co-close').onclick = closeC
 document.querySelectorAll('input[name=payment]').forEach(r => r.onchange = updatePayUI);
 $('copy-upi').onclick = () => { navigator.clipboard?.writeText(UPI_ID).then(() => toast('UPI ID copied')).catch(()=>toast(UPI_ID)); };
 
+document.addEventListener('keydown', e => { if (e.key === 'Escape'){ closeProduct(); closeCheckout(); closeCart(); } });
 document.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
+  if (e.target.id === 'product-modal'){ closeProduct(); return; }
+  const b = e.target.closest('button');
+  if (!b){ const card = e.target.closest('[data-open]'); if (card) openProduct(card.dataset.open); return; }
+  if (b.id === 'pm-close') closeProduct();
   if (b.id === 'co-done-close') closeCheckout();
   if (b.dataset.gal){ const g = b.parentElement.querySelector('.gallery'); if (g) g.scrollBy({left: g.clientWidth * Number(b.dataset.gal), behavior: 'smooth'}); }
   if (b.dataset.add) addToCart(b.dataset.add);
@@ -510,7 +550,7 @@ $('track-form').onsubmit = async e => {
   } catch(err){ out.innerHTML = '<p class="bg-white rounded-xl p-4 text-slate-600">Could not check right now. Please try again later.</p>'; }
 };
 
-$('product-grid').addEventListener('scroll', e => {
+document.addEventListener('scroll', e => {
   const g = e.target;
   if (g.classList && g.classList.contains('gallery')){
     const c = g.parentElement.querySelector('.g-count');
