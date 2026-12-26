@@ -339,6 +339,64 @@ const priceHTML = (p, big) => `<div class="flex items-baseline flex-wrap gap-x-2
   ${discPct(p) ? `<span class="text-sm text-slate-400 line-through">${money(p.price)}</span><span class="text-xs font-bold px-2 py-0.5 rounded-full" style="background:#fff0d6;color:#b45f00">${discPct(p)}% OFF</span>` : ''}
 </div>`;
 
+/* ===== Share product ===== */
+const productLink = name => location.origin + location.pathname + '?product=' + encodeURIComponent(name);
+const shareText = p => `${p.name} – ${money(finalPrice(p))} at Shopping Zone`;
+async function shareProduct(name){
+  const p = products.find(x => x.name === name); if (!p) return;
+  const url = productLink(p.name);
+  if (navigator.share){                       // phone share menu (WhatsApp, Instagram, SMS...)
+    try { await navigator.share({title:p.name, text:shareText(p), url}); return; }
+    catch(e){ if (e.name === 'AbortError') return; }   // customer closed the menu
+  }
+  try { await navigator.clipboard.writeText(url); toast('Product link copied'); }
+  catch(e){ prompt('Copy this product link:', url); }
+}
+/* ===== Share product photos ===== */
+let photos = {name:'', files:null};          // files stays null while photos are loading
+/* Google Drive photos are downloaded from Google's image server, which allows it */
+const downloadUrl = u => u.replace(/^https:\/\/drive\.google\.com\/thumbnail\?id=([\w-]+).*$/, 'https://lh3.googleusercontent.com/d/$1=w800');
+/* Photos are loaded as soon as the product opens: phones block sharing if it starts late */
+async function preparePhotos(p){
+  const mine = photos = {name:p.name, files:null};
+  const files = await Promise.all(imageList(p.image).map(async (u, i) => {
+    try {
+      const res = await fetch(downloadUrl(u), {referrerPolicy:'no-referrer'});
+      if (!res.ok) return null;
+      const blob = await res.blob();
+      if (!blob.type.startsWith('image/')) return null;
+      const ext = blob.type.split('/')[1].replace('jpeg','jpg');
+      const base = p.name.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'product';
+      return new File([blob], `${base}-${i+1}.${ext}`, {type:blob.type});
+    } catch(e){ return null; }
+  }));
+  mine.files = files.filter(Boolean);
+}
+async function sharePhotos(name){
+  const p = products.find(x => x.name === name); if (!p || photos.name !== name) return;
+  const files = photos.files;
+  if (!files){ toast('Photo is loading, tap again in a moment'); return; }
+  if (!files.length){ toast('Photo could not be loaded, sharing the link'); shareProduct(name); return; }
+  if (navigator.canShare?.({files})){
+    try { await navigator.share({files, title:p.name, text:shareText(p) + '\n' + productLink(p.name)}); return; }
+    catch(e){ if (e.name === 'AbortError') return; }
+  }
+  files.forEach(f => {                        // no share menu: save the photos instead
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(f); a.download = f.name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  toast('Photo downloaded');
+}
+
+/* A shared link (?product=Name) opens that product directly */
+function openSharedProduct(){
+  const name = new URLSearchParams(location.search).get('product');
+  if (!name) return;
+  if (products.some(p => p.name === name)) openProduct(name);
+  else toast('This product is no longer available');
+}
+
 /* ===== Product detail window ===== */
 function openProduct(name){
   const p = products.find(x => x.name === name); if (!p) return;
@@ -351,17 +409,30 @@ function openProduct(name){
        <div class="mt-6 grid grid-cols-2 gap-2">
          <button data-add="${esc(p.name)}" class="btn justify-center !py-3 text-sm border-2" style="border-color:var(--ink);color:var(--ink)"><i class="fa-solid fa-cart-plus"></i> Add to cart</button>
          <button data-buy="${esc(p.name)}" class="btn btn-accent justify-center !py-3 text-sm"><i class="fa-solid fa-bolt"></i> Buy now</button>
-       </div>`;
+       </div>
+       <div class="mt-2 grid grid-cols-2 gap-2">
+         <a href="https://wa.me/?text=${encodeURIComponent(shareText(p) + '\n' + productLink(p.name))}" target="_blank" rel="noopener" class="btn justify-center !py-3 text-sm text-white" style="background:#128c4a"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+         <button data-share="${esc(p.name)}" class="btn justify-center !py-3 text-sm border-2 border-slate-300"><i class="fa-solid fa-share-nodes"></i> Share</button>
+       </div>
+       ${imageList(p.image).length ? `<button data-photo="${esc(p.name)}" class="btn justify-center w-full mt-2 !py-3 text-sm border-2 border-slate-300"><i class="fa-solid fa-image"></i> Share photos</button>` : ''}`;
+  preparePhotos(p);
   $('product-modal').classList.remove('hidden'); $('product-modal').classList.add('open');
   $('product-modal').scrollTop = 0; $('pm-body').parentElement.scrollTop = 0;
 }
-const closeProduct = () => { $('product-modal').classList.add('hidden'); $('product-modal').classList.remove('open'); };
+const closeProduct = () => {
+  if (!$('product-modal').classList.contains('open')) return;
+  $('product-modal').classList.add('hidden'); $('product-modal').classList.remove('open');
+  if (new URLSearchParams(location.search).has('product')) history.replaceState(null, '', location.pathname + location.hash);
+};
 
 function renderProducts(){
   const list = activeCat==='All' ? products : products.filter(p => p.category===activeCat);
   $('product-grid').innerHTML = list.map(p => `
     <article data-open="${esc(p.name)}" class="bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col cursor-pointer">
-      ${mediaHTML(p, 'h-32 md:h-40', 'object-cover')}
+      <div class="relative">
+        ${mediaHTML(p, 'h-32 md:h-40', 'object-cover')}
+        <button data-share="${esc(p.name)}" class="absolute top-2 right-2 w-9 h-9 rounded-full bg-white/90 shadow text-slate-700" aria-label="Share ${esc(p.name)}"><i class="fa-solid fa-share-nodes"></i></button>
+      </div>
       <div class="p-4 flex flex-col flex-1">
         <p class="text-xs text-slate-500">${esc(p.category)}</p>
         <h3 class="font-bold leading-snug mt-1">${esc(p.name)}</h3>
@@ -486,6 +557,8 @@ document.addEventListener('click', e => {
   if (b.dataset.gal){ const g = b.parentElement.querySelector('.gallery'); if (g) g.scrollBy({left: g.clientWidth * Number(b.dataset.gal), behavior: 'smooth'}); }
   if (b.dataset.add) addToCart(b.dataset.add);
   if (b.dataset.buy) buyNow(b.dataset.buy);
+  if (b.dataset.share) shareProduct(b.dataset.share);
+  if (b.dataset.photo) sharePhotos(b.dataset.photo);
   if (b.dataset.inc){ cart[b.dataset.inc].qty++; renderCart(); }
   if (b.dataset.dec){ const i = cart[b.dataset.dec]; i.qty--; if (i.qty <= 0) cart.splice(b.dataset.dec, 1); renderCart(); }
   if (b.dataset.filter){ activeCat = b.dataset.filter; renderFilters(); renderProducts(); }
@@ -560,7 +633,7 @@ document.addEventListener('scroll', e => {
 
 /* ===== Start ===== */
 renderCart(); renderCategories(); renderFilters(); renderProducts(); updatePayUI();
-loadProducts().then(() => { renderCategories(); renderFilters(); renderProducts(); });
+loadProducts().then(() => { renderCategories(); renderFilters(); renderProducts(); openSharedProduct(); });
 </script>
 </body>
 </html>
